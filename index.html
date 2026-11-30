@@ -4,10 +4,56 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Hidden Moss" />
+    <title>Hidden Moss — Indie Game Studio</title>
+    <meta name="description" content="Hidden Moss is an indie game studio in Chicago and Shanghai." />
     <meta name="keywords" content="Hidden, Moss, game, maker, Chicago, Shanghai" />
-    <title>Hidden Moss</title>
-    <link rel="stylesheet" href="css/field.css?v=20261130" />
+    <link rel="canonical" href="https://hiddenmoss.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hidden Moss" />
+    <meta property="og:title" content="Hidden Moss — Indie Game Studio" />
+    <meta property="og:description" content="Hidden Moss is an indie game studio in Chicago and Shanghai." />
+    <meta property="og:url" content="https://hiddenmoss.com/" />
+    <meta property="og:image" content="https://hiddenmoss.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Hidden Moss logo drawn in halftone dots on black" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hiddenmoss" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://hiddenmoss.com/#organization",
+            "name": "Hidden Moss",
+            "url": "https://hiddenmoss.com/",
+            "description": "Indie game studio in Chicago and Shanghai.",
+            "logo": "https://hiddenmoss.com/icon-512.png",
+            "sameAs": ["https://github.com/hidden-moss", "https://x.com/hiddenmoss"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hiddenmoss.com/#website",
+            "name": "Hidden Moss",
+            "url": "https://hiddenmoss.com/",
+            "publisher": { "@id": "https://hiddenmoss.com/#organization" }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="css/field.css?v=20261130c" />
+    <!-- Fetch the dot source and the module chain in parallel with the page. -->
+    <link rel="preload" href="hidden_moss_circles_animated.svg" as="fetch" type="image/svg+xml" crossorigin />
+    <link rel="modulepreload" href="field/field.mjs" />
+    <link rel="modulepreload" href="field/geometry.mjs" />
+    <link rel="modulepreload" href="field/profile.mjs" />
+    <link rel="modulepreload" href="motion/identity.mjs" />
+    <link rel="modulepreload" href="motion/identity-profile.mjs" />
+    <link rel="modulepreload" href="motion/logo.mjs" />
+    <link rel="modulepreload" href="motion/engine.mjs" />
     <script>
       document.documentElement.classList.add("js");
       window.logoLoadTimeout = setTimeout(() => {
@@ -15,7 +61,7 @@
           document.documentElement.classList.add("fallback");
       }, 10000);
     </script>
-    <script type="module" src="field-page.mjs?v=f652076"></script>
+    <script type="module" src="field-page.mjs?v=20261130c"></script>
     <!-- Existing site analytics. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M3ZXFK9CRG"></script>
     <script>
@@ -26,9 +72,10 @@
     </script>
   </head>
   <body>
-    <main aria-label="Hidden Moss">
+    <main>
+      <h1 class="visually-hidden">Hidden Moss</h1>
       <div class="identity-stage">
-        <img class="static-logo" src="logo-static.svg" alt="Hiddenmoss" width="1024" height="640" />
+        <img class="static-logo" src="logo-static.svg" alt="Hidden Moss logo" width="1024" height="640" />
       </div>
       <hiddenmoss-field autoplay></hiddenmoss-field>
     </main>

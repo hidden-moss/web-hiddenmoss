@@ -9,6 +9,8 @@ const fallback = () => {
 mark.addEventListener("motion-ready", () => {
   clearTimeout(window.logoLoadTimeout);
   document.documentElement.classList.remove("fallback");
+  // Lets the stylesheet fade the waiting static logo out under the growing dots.
+  document.documentElement.classList.add("ready");
 });
 mark.addEventListener("motion-error", fallback);
 import("./field/field.mjs").catch(fallback);
