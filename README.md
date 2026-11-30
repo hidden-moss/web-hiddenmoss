@@ -2,7 +2,7 @@
 
 [hiddenmoss.com](https://hiddenmoss.com)
 
-A dependency-free static homepage on pure black. The 1,750-point logo grows once, then breathes continuously over a full-screen tiny-dot background aligned to the same original lattice. Background dots use the approved 3.3× size, shrink to zero at the contraction low point, and gently return as the logo expands. Hover gently attracts nearby points; clicking adds a fading ripple. The footer contains the original GitHub link.
+A dependency-free static homepage on pure black. The 1,750-point logo grows once, then breathes continuously over a full-screen tiny-dot background aligned to the same original lattice. Background dots use the approved 3.3× size, shrink to zero at the contraction low point, and gently return as the logo expands. Hover gently attracts nearby points; clicking adds a fading ripple. The bottom-left footer links to GitHub and X (@hiddenmoss).
 
 ## Selected motion
 
