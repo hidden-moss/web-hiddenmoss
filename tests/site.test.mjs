@@ -7,9 +7,9 @@ const read = path => readFileSync(new URL(path, root), "utf8");
 const html = read("index.html");
 const ORIGIN = "https://hiddenmoss.com/";
 
-test("homepage states the name and what the studio is in readable text", () => {
+test("homepage names the studio in its title, heading and description", () => {
   assert.match(html, /<title>Hidden Moss — [^<]+<\/title>/);
-  assert.match(html, /<h1>Hidden Moss<\/h1>/);
+  assert.match(html, /<h1 class="visually-hidden">Hidden Moss<\/h1>/);
   assert.equal(html.match(/<h1\b/g).length, 1);
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
   assert(description.length >= 40 && description.length <= 160, description);
