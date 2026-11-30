@@ -9,11 +9,21 @@ main { min-height: 100svh; display: grid; place-items: center; padding: 40px 24p
 hiddenmoss-field { position: fixed; inset: 0; width: 100%; height: 100%; }
 hiddenmoss-field { display: none; background: #000000; }
 .js hiddenmoss-field { display: block; }
-.js .static-logo { visibility: hidden; }
+/* While the dot source loads, the static logo waits above the canvas as a faint
+   latent image, then fades as the dots grow into the same positions. */
+.js .identity-stage { z-index: 1; pointer-events: none; }
+.js .static-logo { opacity: .1; transition: opacity 1.2s ease-out; }
+.js.ready .static-logo { opacity: 0; }
 .fallback hiddenmoss-field { display: none; }
-.fallback .static-logo { visibility: visible; }
-footer { position: fixed; inset: auto max(28px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: flex-start; gap: 24px; }
-a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #a3a39e; font-size: 12px; line-height: 1.5; letter-spacing: .02em; text-decoration: none; }
+.js.fallback .static-logo { opacity: 1; transition: none; }
+header, footer { position: fixed; z-index: 2; left: max(28px, env(safe-area-inset-left)); right: max(28px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 24px; font-size: 12px; line-height: 1.5; letter-spacing: .02em; }
+/* The name and descriptor never intercept the canvas pointer effects. */
+header { top: max(20px, env(safe-area-inset-top)); min-height: 44px; flex-wrap: wrap; row-gap: 0; pointer-events: none; }
+h1, p { margin: 0; font: inherit; }
+h1 { color: #efefe6; }
+p { color: #a3a39e; }
+footer { bottom: max(20px, env(safe-area-inset-bottom)); justify-content: flex-start; }
+a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #a3a39e; text-decoration: none; }
 a:hover { color: #efefe6; }
 a:focus-visible { outline: 1px solid #efefe6; outline-offset: 6px; }
-@media (max-width: 600px) { main { padding-inline: 4px; } footer { left: 20px; right: 20px; } }
+@media (max-width: 600px) { main { padding-inline: 4px; } header, footer { left: 20px; right: 20px; } header { gap: 16px; } }

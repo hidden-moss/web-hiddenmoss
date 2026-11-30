@@ -2,7 +2,7 @@
 
 [hiddenmoss.com](https://hiddenmoss.com)
 
-A dependency-free static homepage on pure black. The 1,750-point logo grows once, then breathes continuously over a full-screen tiny-dot background aligned to the same original lattice. Background dots use the approved 3.3× size, shrink to zero at the contraction low point, and gently return as the logo expands. Hover gently attracts nearby points; clicking adds a fading ripple. The bottom-left footer links to GitHub and X (@hiddenmoss).
+A dependency-free static homepage on pure black. The 1,750-point logo grows once, then breathes continuously over a full-screen tiny-dot background aligned to the same original lattice. Background dots use the approved 3.3× size, shrink to zero at the contraction low point, and gently return as the logo expands. Hover gently attracts nearby points; clicking adds a fading ripple. The bottom-left footer links to GitHub and X (@hiddenmoss). The top-left corner states the name and what the studio is in plain text.
 
 ## Selected motion
 
@@ -25,6 +25,12 @@ node --test tests/*.test.mjs
 ```
 
 There is no build step. Keep `motion/` beside `hidden_moss_circles_animated.svg`; the component resolves that file relative to its own module URL. `logo-static.svg` uses the same source circles with y −192 and radius ×0.9.
+
+## First paint, icons and search metadata
+
+`index.html` preloads the dot source and the module chain so they download in parallel. Until the canvas is ready, `logo-static.svg` shows above it at 10% opacity; `field-page.mjs` adds `ready` to `<html>` and the stylesheet fades it out as the dots grow into the same positions. The selected entrance timing is unchanged.
+
+`favicon.ico`, `apple-touch-icon.png`, `icon-512.png` and `og-image.png` (1200×630 social card) are rendered from `logo-static.svg`. The head carries the canonical URL, Open Graph and X card tags, and Organization/WebSite JSON-LD; `robots.txt` and `sitemap.xml` sit at the root. `tests/site.test.mjs` checks that this metadata stays consistent with the files and footer links. Update `lastmod` in `sitemap.xml` when the page content changes.
 
 ## Deployment
 
